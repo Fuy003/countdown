@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: serif;
+  }
+
+  .countdown {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+  }
+
+  .unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .number {
+    font-size: 64px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    color: #222;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .number.seconds {
+    color: #b0a090; /* màu nhạt hơn như đối thủ */
+  }
+
+  .label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #888;
+    text-transform: uppercase;
+  }
+
+  .separator {
+    font-size: 64px;
+    font-weight: 300;
+    color: #222;
+    margin-top: 0;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="countdown">
+  <div class="unit">
+    <div class="number" id="days">000</div>
+    <div class="label">Days</div>
+  </div>
+  <div class="separator">:</div>
+  <div class="unit">
+    <div class="number" id="hours">00</div>
+    <div class="label">Hours</div>
+  </div>
+  <div class="separator">:</div>
+  <div class="unit">
+    <div class="number" id="minutes">00</div>
+    <div class="label">Minutes</div>
+  </div>
+  <div class="separator">:</div>
+  <div class="unit">
+    <div class="number seconds" id="seconds">00</div>
+    <div class="label">Seconds</div>
+  </div>
+</div>
+
+<script>
+  // *** ĐỔI NGÀY CƯỚI Ở ĐÂY ***
+  const weddingDate = new Date('2027-07-12T15:30:00');
+
+  function update() {
+    const now = new Date();
+    const diff = weddingDate - now;
+
+    if (diff <= 0) {
+      document.querySelector('.countdown').innerHTML = '<p>🎉 The Big Day!</p>';
+      return;
+    }
+
+    const days    = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours   = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById('days').textContent    = days;
+    document.getElementById('hours').textContent   = String(hours).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+  }
+
+  update();
+  setInterval(update, 1000);
+</script>
+</body>
+</html>
